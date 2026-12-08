@@ -13,6 +13,38 @@ resource "aws_iam_role_policy_attachment" "fetch_etymology_custom" {
   role       = "FetchEtymologyLambdaRole"
 }
 
+resource "aws_iam_policy" "fetch_etymology" {
+  name = "FetchEtymologyLambdaRolePolicy"
+  policy=jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        "Sid": "Statement1",
+        "Effect": "Allow",
+        "Action": [
+            "dynamodb:PutItem"
+        ],
+        "Resource": [
+            "arn:aws:dynamodb:us-west-2:994969863268:table/english-words",
+            "arn:aws:dynamodb:us-west-2:994969863268:table/merriam-webster-etymologies"
+        ]
+      },
+      {
+        "Sid": "Statement2",
+        "Effect": "Allow",
+        "Action": [
+            "sqs:ReceiveMessage",
+            "sqs:DeleteMessage",
+            "sqs:GetQueueAttributes"
+        ],
+        "Resource": [
+            "arn:aws:sqs:us-west-2:994969863268:FetchEtymologyQueue"
+        ]
+      }
+    ]
+  })
+}
+
 # __generated__ by Terraform from "FetchEtymologyLambdaRole/arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
 resource "aws_iam_role_policy_attachment" "fetch_etymology_basic" {
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"

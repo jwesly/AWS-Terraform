@@ -12,7 +12,7 @@ resource "aws_lambda_function" "serve_etymologies_lambda" {
   lifecycle {
     ignore_changes = [
       filename,
-      source_code_hash,
+      code_sha256,
     ]
   }
   function_name                      = "ServeEtymologiesLambda"
@@ -70,7 +70,7 @@ resource "aws_lambda_function" "load_dictionary_lambda" {
   lifecycle {
     ignore_changes = [
       filename,
-      source_code_hash,
+      code_sha256,
     ]
   }
   function_name                      = "LoadDictionaryFromS3"
@@ -127,7 +127,7 @@ resource "aws_lambda_function" "fetch_etymology_lambda" {
   lifecycle {
     ignore_changes = [
       filename,
-      source_code_hash,
+      code_sha256,
     ]
   }
   function_name                      = "FetchEtymologyLambda"
